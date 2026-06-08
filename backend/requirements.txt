@@ -1,0 +1,6 @@
+flask
+flask-cors
+matplotlib
+numpy
+pillow
+scikit-learn

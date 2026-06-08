@@ -1,0 +1,339 @@
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr);
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(36, 112, 111, 0.1), transparent 32rem),
+    linear-gradient(145deg, #f9fbfd 0%, #edf2f6 52%, #f6f2ed 100%);
+  color: #162033;
+}
+
+.upload-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.intro {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #24706f;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 10ch;
+  margin: 0;
+  font-size: clamp(2.35rem, 5.4vw, 4.75rem);
+  line-height: 0.98;
+}
+
+.intro p:last-child {
+  max-width: 34rem;
+  margin: 0;
+  color: #566174;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.drop-zone {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  min-height: 9.25rem;
+  padding: 1.2rem;
+  border: 1px dashed #8aa5b6;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.82);
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.upload-form {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 24rem);
+}
+
+.drop-zone:hover,
+.drop-zone:focus-within {
+  border-color: #24706f;
+  background: #ffffff;
+  box-shadow: 0 1rem 2rem rgba(22, 32, 51, 0.1);
+  transform: translateY(-2px);
+}
+
+.drop-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 8px;
+  background: #24706f;
+  color: #ffffff;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.drop-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.drop-copy {
+  color: #697589;
+  font-size: 0.92rem;
+}
+
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.number-field {
+  display: grid;
+  gap: 0.45rem;
+  color: #566174;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.number-field input {
+  width: 100%;
+  min-height: 3rem;
+  border: 1px solid #b9c8d3;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #162033;
+  padding: 0.7rem 0.8rem;
+}
+
+.number-field input:focus {
+  border-color: #24706f;
+  box-shadow: 0 0 0 3px rgba(36, 112, 111, 0.18);
+  outline: 0;
+}
+
+.upload-button {
+  min-height: 3.1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #162033;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  padding: 0.75rem 1rem;
+}
+
+.upload-button:not(:disabled):hover {
+  background: #24706f;
+}
+
+.upload-button:disabled {
+  background: #8aa5b6;
+  cursor: not-allowed;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 24rem;
+  color: #566174;
+  font-size: 0.95rem;
+}
+
+.details span:first-child {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  color: #162033;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.details button {
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #b9c8d3;
+  color: #162033;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.55rem 0.8rem;
+}
+
+.details button:hover {
+  border-color: #24706f;
+  color: #ffffff;
+  background: #24706f;
+}
+
+.status-message {
+  max-width: 24rem;
+  margin: 0;
+  color: #566174;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.result-panel {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 24rem);
+  padding: 0.85rem;
+  border: 1px solid rgba(138, 165, 182, 0.55);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 0.8rem 2rem rgba(22, 32, 51, 0.08);
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.75rem, 1fr));
+  gap: 0.65rem;
+}
+
+.palette-color {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+  color: #162033;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.palette-swatch {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 3px solid #ffffff;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(22, 32, 51, 0.16);
+}
+
+.palette-color span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview-panel {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 3rem);
+}
+
+.preview-panel img,
+.empty-preview {
+  width: min(100%, 68rem);
+  height: min(78vh, 48rem);
+  border-radius: 8px;
+  box-shadow: 0 1.5rem 4rem rgba(22, 32, 51, 0.14);
+}
+
+.preview-panel img {
+  display: block;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.empty-preview {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(138, 165, 182, 0.45);
+  background:
+    linear-gradient(45deg, rgba(138, 165, 182, 0.16) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(138, 165, 182, 0.16) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(138, 165, 182, 0.16) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(138, 165, 182, 0.16) 75%);
+  background-color: #ffffff;
+  background-position:
+    0 0,
+    0 1rem,
+    1rem -1rem,
+    -1rem 0;
+  background-size: 2rem 2rem;
+  color: #697589;
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    min-height: 100dvh;
+  }
+
+  .upload-panel {
+    justify-content: start;
+    gap: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  h1 {
+    max-width: 15ch;
+  }
+
+  .preview-panel {
+    min-height: auto;
+    padding-top: 0.75rem;
+  }
+
+  .preview-panel img,
+  .empty-preview {
+    height: min(54vh, 30rem);
+  }
+}
+
+@media (max-width: 520px) {
+  .upload-panel,
+  .preview-panel {
+    padding-inline: 1rem;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 13vw, 3.4rem);
+  }
+
+  .drop-zone {
+    min-height: 8rem;
+  }
+
+  .details {
+    gap: 0.55rem;
+  }
+
+  .details span:first-child {
+    flex-basis: 100%;
+  }
+
+  .palette-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .preview-panel img,
+  .empty-preview {
+    height: min(46vh, 24rem);
+  }
+}
